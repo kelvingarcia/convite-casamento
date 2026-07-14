@@ -14,12 +14,13 @@
          redirecionamento nem o JavaScript).
       2) REDIRECIONAR quem clica no link para o convite real no Convitia.
 
-    >>> Se um dia mudar o endereço, altere apenas as 3 constantes abaixo <<<
+    >>> Se um dia mudar o endereço ou o texto, altere as meta tags abaixo <<<
+    Paleta: verde oliva (identidade do Convitia).
     ============================================================================
   -->
 
   <title>Kelvin & Bruna — Nosso convite</title>
-  <meta name="description" content="Toque para abrir o convite e confirmar sua presença. 05 de setembro de 2026." />
+  <meta name="description" content="Toque para abrir o nosso convite. 05 de setembro de 2026." />
 
   <!-- Para onde o clique redireciona (o convite de verdade) -->
   <meta http-equiv="refresh" content="0; url=https://convitia.com.br/envelope/kelvinebruna" />
@@ -27,8 +28,8 @@
   <!-- ==== Open Graph — miniatura do WhatsApp / Facebook ==== -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kelvin & Bruna" />
-  <meta property="og:title" content="Kelvin & Bruna vão se casar! 💍" />
-  <meta property="og:description" content="Toque para abrir o nosso convite e confirmar sua presença. 05.09.2026 💛" />
+  <meta property="og:title" content="Kelvin & Bruna vão se casar! 🌿" />
+  <meta property="og:description" content="Toque para abrir o nosso convite. 05.09.2026" />
   <meta property="og:url" content="https://kelvingarcia.github.io/convite-casamento/" />
   <meta property="og:image" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
   <meta property="og:image:secure_url" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
@@ -40,23 +41,23 @@
 
   <!-- ==== Twitter / X ==== -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kelvin & Bruna vão se casar! 💍" />
-  <meta name="twitter:description" content="Toque para abrir o nosso convite e confirmar sua presença. 05.09.2026 💛" />
+  <meta name="twitter:title" content="Kelvin & Bruna vão se casar! 🌿" />
+  <meta name="twitter:description" content="Toque para abrir o nosso convite. 05.09.2026" />
   <meta name="twitter:image" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
 
   <style>
     :root {
-      --creme: #f7f1e8;
-      --verde: #2f4a3a;
-      --verde-claro: #6e8276;
-      --dourado: #b08d57;
+      --creme: #f4f2e8;         /* fundo claro */
+      --oliva: #556134;          /* verde oliva — cor predominante */
+      --oliva-escuro: #3f4a26;   /* hover do botão */
+      --oliva-claro: #8a9463;    /* texto secundário */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
       font-family: Georgia, "Times New Roman", serif;
       background: var(--creme);
-      color: var(--verde);
+      color: var(--oliva);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -69,7 +70,7 @@
       letter-spacing: 0.32em;
       text-transform: uppercase;
       font-size: 0.7rem;
-      color: var(--verde-claro);
+      color: var(--oliva-claro);
       margin-bottom: 14px;
     }
     .nomes {
@@ -82,8 +83,8 @@
       width: 34px;
       height: 34px;
       margin: 0 auto 18px;
-      border: 3px solid rgba(176, 141, 87, 0.35);
-      border-top-color: var(--dourado);
+      border: 3px solid rgba(85, 97, 52, 0.25);
+      border-top-color: var(--oliva);
       border-radius: 50%;
       animation: girar 0.9s linear infinite;
     }
@@ -91,19 +92,21 @@
     .aviso {
       font-family: Arial, Helvetica, sans-serif;
       font-size: 0.95rem;
-      color: var(--verde-claro);
+      color: var(--oliva-claro);
       margin-bottom: 20px;
     }
     .link {
       display: inline-block;
-      background: var(--verde);
+      background: var(--oliva);
       color: var(--creme);
       text-decoration: none;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 0.95rem;
       padding: 13px 30px;
       border-radius: 40px;
+      transition: background 0.15s ease;
     }
+    .link:hover { background: var(--oliva-escuro); }
   </style>
 </head>
 <body>
