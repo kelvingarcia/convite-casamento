@@ -6,24 +6,19 @@
 
   <!--
     ============================================================================
-    PÁGINA-CAPA DO CONVITE (Kelvin & Bruna)
+    PÁGINA DO ENVELOPE (Kelvin & Bruna)
 
-    Esta página NÃO mostra o convite. Ela serve para duas coisas:
-      1) Definir a MINIATURA que aparece ao compartilhar o link no WhatsApp
-         (as meta tags "og:" abaixo — o WhatsApp lê isto e NÃO executa o
-         redirecionamento nem o JavaScript).
-      2) REDIRECIONAR quem clica no link para o convite real no Convitia.
+    É a porta de entrada do convite: mostra um envelope lacrado que, ao ser
+    tocado, abre e leva para a página do convite (convite.html).
 
-    >>> Se um dia mudar o endereço ou o texto, altere as meta tags abaixo <<<
-    Paleta: verde oliva (identidade do Convitia).
+    As meta tags "og:" abaixo continuam controlando a MINIATURA que aparece ao
+    compartilhar o link no WhatsApp (o WhatsApp lê estas tags e não executa o
+    JavaScript). Se mudar o texto/foto da miniatura, altere aqui.
     ============================================================================
   -->
 
   <title>Kelvin & Bruna — Nosso convite</title>
-  <meta name="description" content="Toque para abrir o nosso convite. 05 de setembro de 2026." />
-
-  <!-- Para onde o clique redireciona (o convite de verdade) -->
-  <meta http-equiv="refresh" content="0; url=https://convitia.com.br/envelope/kelvinebruna" />
+  <meta name="description" content="Toque para abrir o nosso convite de casamento. 05 de setembro de 2026." />
 
   <!-- ==== Open Graph — miniatura do WhatsApp / Facebook ==== -->
   <meta property="og:type" content="website" />
@@ -45,82 +40,266 @@
   <meta name="twitter:description" content="Toque para abrir o nosso convite. 05.09.2026" />
   <meta name="twitter:image" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --creme: #f4f2e8;         /* fundo claro */
-      --oliva: #556134;          /* verde oliva — cor predominante */
-      --oliva-escuro: #3f4a26;   /* hover do botão */
-      --oliva-claro: #8a9463;    /* texto secundário */
+      --creme:        #f4f2e8;  /* fundo claro          */
+      --creme-2:      #eae7d7;  /* creme levemente mais escuro */
+      --papel:        #fbfaf4;  /* cartão de dentro     */
+      --oliva:        #556134;  /* verde-oliva (predominante) */
+      --oliva-escuro: #3f4a26;  /* sombras / hover      */
+      --oliva-claro:  #8a9463;  /* texto secundário     */
+      --dourado:      #b79b6b;  /* lacre / detalhes     */
+      --tinta:        #2f3720;  /* texto escuro         */
+      --serif: "Cormorant Garamond", Cormorant, Georgia, "Times New Roman", serif;
+      --sans:  "Jost", "Century Gothic", Futura, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
-      font-family: Georgia, "Times New Roman", serif;
-      background: var(--creme);
-      color: var(--oliva);
+      font-family: var(--serif);
+      color: var(--tinta);
+      background:
+        radial-gradient(120% 80% at 50% 0%, #faf8ef 0%, var(--creme) 55%, #ece9d8 100%);
+      min-height: 100dvh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
+      padding: 32px 22px;
+      overflow-x: hidden;
     }
-    .capa { max-width: 420px; }
-    .kicker {
-      font-family: Arial, Helvetica, sans-serif;
-      letter-spacing: 0.32em;
+    body.saindo { animation: apagar .5s ease forwards; }
+    @keyframes apagar { to { opacity: 0; } }
+
+    .topo {
+      font-family: var(--sans);
+      font-weight: 400;
+      letter-spacing: .42em;
       text-transform: uppercase;
-      font-size: 0.7rem;
+      font-size: .66rem;
       color: var(--oliva-claro);
-      margin-bottom: 14px;
+      margin-bottom: 26px;
+      padding-left: .42em;
     }
-    .nomes {
-      font-size: clamp(2.2rem, 10vw, 3rem);
-      font-weight: bold;
-      line-height: 1.1;
-      margin-bottom: 22px;
-    }
-    .spinner {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 18px;
-      border: 3px solid rgba(85, 97, 52, 0.25);
-      border-top-color: var(--oliva);
-      border-radius: 50%;
-      animation: girar 0.9s linear infinite;
-    }
-    @keyframes girar { to { transform: rotate(360deg); } }
-    .aviso {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.95rem;
-      color: var(--oliva-claro);
-      margin-bottom: 20px;
-    }
-    .link {
-      display: inline-block;
-      background: var(--oliva);
-      color: var(--creme);
+
+    /* ---------- Envelope ---------- */
+    .palco { perspective: 1300px; margin-bottom: 30px; }
+    .envelope-link {
+      display: block;
       text-decoration: none;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.95rem;
-      padding: 13px 30px;
-      border-radius: 40px;
-      transition: background 0.15s ease;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
     }
-    .link:hover { background: var(--oliva-escuro); }
+    .envelope-link:focus-visible .envelope { outline: 2px solid var(--oliva); outline-offset: 14px; border-radius: 6px; }
+
+    .envelope {
+      position: relative;
+      width: min(84vw, 320px);
+      aspect-ratio: 3 / 2;
+      transform-style: preserve-3d;
+      animation: flutuar 5.5s ease-in-out infinite;
+      transition: transform .5s ease;
+    }
+    .envelope-link:hover .envelope { transform: translateY(-4px); }
+    @keyframes flutuar {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-9px); }
+    }
+
+    /* fundo do envelope */
+    .env-back {
+      position: absolute; inset: 0;
+      background: linear-gradient(150deg, #5d6a3b, #4b5630);
+      border-radius: 8px;
+      box-shadow: 0 26px 50px -18px rgba(47,55,32,.55);
+      z-index: 1;
+    }
+    /* cartão que sai de dentro (fica escondido quando fechado) */
+    .card {
+      position: absolute;
+      left: 7%; right: 7%;
+      top: 56%;
+      height: 40%;
+      background: var(--papel);
+      border-radius: 5px 5px 3px 3px;
+      box-shadow: 0 10px 26px -14px rgba(47,55,32,.5);
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 15px;
+      overflow: hidden;
+    }
+    .card-inner { transform: translateZ(0); }
+    .card-kicker {
+      font-family: var(--sans);
+      letter-spacing: .3em; text-transform: uppercase;
+      font-size: .5rem; color: var(--oliva-claro);
+      margin-bottom: 8px; padding-left: .3em;
+    }
+    .card-nomes {
+      font-size: 1.5rem; line-height: 1.1; color: var(--oliva-escuro);
+      font-weight: 500;
+    }
+    .card-nomes span { font-style: italic; color: var(--dourado); }
+    .card-data {
+      font-family: var(--sans); letter-spacing: .26em;
+      font-size: .54rem; color: var(--oliva-claro); margin-top: 9px; padding-left: .26em;
+    }
+
+    /* frente do envelope (bolso) — esconde o cartão quando fechado */
+    .env-front {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #66744291, #55613400), #59663a;
+      border-radius: 8px;
+      clip-path: polygon(0 46%, 50% 56%, 100% 46%, 100% 100%, 0 100%);
+      z-index: 3;
+      box-shadow: inset 0 2px 6px rgba(255,255,255,.08);
+    }
+    .env-front::after { /* costuras diagonais sutis (dobras do bolso) */
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(to top right, transparent 49.5%, rgba(47,55,32,.26) 49.7%, transparent 50%),
+        linear-gradient(to top left,  transparent 49.5%, rgba(47,55,32,.26) 49.7%, transparent 50%);
+      clip-path: polygon(0 46%, 50% 56%, 100% 46%, 100% 100%, 0 100%);
+    }
+
+    /* aba superior (triângulo) */
+    .env-flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 57%;
+      background: linear-gradient(160deg, #6a7845, #566234);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      z-index: 5;
+      box-shadow: 0 3px 8px rgba(47,55,32,.18);
+    }
+    /* lacre de cera */
+    .seal {
+      position: absolute; left: 50%; top: 53%;
+      width: 62px; height: 62px; margin: -31px 0 0 -31px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 30%, #cbb27f, var(--dourado) 46%, #967a4c 100%);
+      box-shadow: 0 4px 10px rgba(47,55,32,.4), inset 0 0 0 2px rgba(255,255,255,.22), inset 0 -3px 6px rgba(0,0,0,.25);
+      display: grid; place-items: center;
+      font-family: var(--serif); font-style: italic; font-weight: 600;
+      font-size: 1.05rem; color: #4a3d22;
+      text-shadow: 0 1px 0 rgba(255,255,255,.25);
+      z-index: 6;
+    }
+
+    /* ----- animação de abertura ----- */
+    .envelope.abrindo { animation: none; }
+    .envelope.abrindo .env-flap { animation: abrir-aba 2.1s cubic-bezier(.5,.05,.25,1) forwards; }
+    .envelope.abrindo .seal     { animation: sumir-lacre .5s ease forwards; }
+    .envelope.abrindo .card     { animation: sair-cartao 2.1s cubic-bezier(.5,.05,.25,1) forwards; }
+    .envelope.abrindo .env-back { animation: subir-tudo 2.1s ease forwards; }
+
+    @keyframes abrir-aba {
+      0%   { transform: rotateX(0deg);   z-index: 5; }
+      28%  { transform: rotateX(178deg); z-index: 5; }
+      29%  { z-index: 0; }
+      100% { transform: rotateX(178deg); z-index: 0; }
+    }
+    @keyframes sumir-lacre {
+      to { opacity: 0; transform: scale(.6); }
+    }
+    @keyframes sair-cartao {
+      0%,20% { transform: translateY(0)      scale(1);    z-index: 2; }
+      26%    { transform: translateY(0)      scale(1);    z-index: 8; }
+      72%    { transform: translateY(-150%)  scale(1);    z-index: 8; }
+      100%   { transform: translateY(-162%)  scale(1.05); z-index: 8; }
+    }
+    @keyframes subir-tudo {
+      0%,60% { transform: translateY(0); }
+      100%   { transform: translateY(6%); }
+    }
+
+    .toque {
+      font-family: var(--sans);
+      letter-spacing: .3em; text-transform: uppercase;
+      font-size: .64rem; color: var(--oliva);
+      padding-left: .3em;
+      display: inline-flex; align-items: center; gap: .7em;
+      animation: pulsar 2.4s ease-in-out infinite;
+    }
+    .toque .ponto { width: 5px; height: 5px; border-radius: 50%; background: var(--dourado); display: inline-block; }
+    @keyframes pulsar { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    .envelope.abrindo ~ .toque { opacity: 0; transition: opacity .4s ease; }
+
+    .rodape {
+      margin-top: 34px;
+      font-family: var(--sans); font-size: .62rem; letter-spacing: .12em;
+      color: var(--oliva-claro);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .envelope { animation: none; }
+      .toque { animation: none; opacity: .8; }
+    }
   </style>
 </head>
 <body>
-  <main class="capa">
-    <p class="kicker">Vamos nos casar</p>
-    <h1 class="nomes">Kelvin &amp; Bruna</h1>
-    <div class="spinner" aria-hidden="true"></div>
-    <p class="aviso">Abrindo o seu convite…</p>
-    <a class="link" href="https://convitia.com.br/envelope/kelvinebruna">Abrir convite agora</a>
-  </main>
+  <p class="topo">Convite de casamento</p>
 
-  <!-- Redirecionamento imediato (reforça o meta refresh acima) -->
+  <div class="palco">
+    <a class="envelope-link" id="abrir" href="convite.html" aria-label="Abrir o convite de Kelvin e Bruna">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+
+        <div class="card">
+          <div class="card-inner">
+            <p class="card-kicker">Você é nosso convidado</p>
+            <p class="card-nomes">Kelvin <span>&amp;</span> Bruna</p>
+            <p class="card-data">05 · 09 · 2026</p>
+          </div>
+        </div>
+
+        <div class="env-front"></div>
+
+        <div class="env-flap"></div>
+        <div class="seal" aria-hidden="true">K<span style="font-size:.7em">&amp;</span>B</div>
+      </div>
+    </a>
+  </div>
+
+  <p class="toque" id="toque"><span class="ponto"></span> Toque para abrir <span class="ponto"></span></p>
+
+  <p class="rodape">Kelvin &amp; Bruna · 2026</p>
+
   <script>
-    window.location.replace("https://convitia.com.br/envelope/kelvinebruna");
+    (function () {
+      var link = document.getElementById('abrir');
+      var envelope = document.getElementById('envelope');
+      var toque = document.getElementById('toque');
+      var destino = link.getAttribute('href');
+      var indoAbrir = false;
+
+      var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      link.addEventListener('click', function (e) {
+        // Sem JS o link já leva ao convite; com JS tocamos a animação antes.
+        if (indoAbrir) return;
+        e.preventDefault();
+        indoAbrir = true;
+
+        if (reduz) { window.location.href = destino; return; }
+
+        envelope.classList.add('abrindo');
+        if (toque) { toque.style.opacity = '0'; }
+
+        // Ao fim da animação, transição suave para o convite.
+        window.setTimeout(function () { document.body.classList.add('saindo'); }, 1750);
+        window.setTimeout(function () { window.location.href = destino; }, 2250);
+      });
+    })();
   </script>
 </body>
 </html>

@@ -1,103 +1,98 @@
-# 💍 Convite Kelvin & Bruna — link com miniatura personalizada (WhatsApp)
+# 💍 Convite de casamento — Kelvin & Bruna
 
-Este repositório publica uma **página-capa** no GitHub Pages que serve para:
-
-1. **Controlar a miniatura** que aparece quando o link é compartilhado no WhatsApp
-   (usando a foto de vocês, em vez da prévia padrão).
-2. **Redirecionar** quem clica para o convite real no Convitia:
-   👉 `https://convitia.com.br/envelope/kelvinebruna`
-
-Ou seja: você compartilha **o link do GitHub Pages**, o WhatsApp mostra a **sua foto**
-com o texto personalizado, e ao tocar a pessoa cai direto no convite do Convitia.
+Site do nosso convite de casamento, publicado no **GitHub Pages**. Agora o convite
+é **hospedado aqui mesmo** (não redireciona mais para o Convitia): o link abre um
+**envelope** que, ao ser tocado, revela a **página do convite** com todas as
+informações do grande dia.
 
 ```
-Link compartilhado (GitHub Pages)
-        │
-        ├── WhatsApp lê as meta tags  ➜  mostra a FOTO + texto  (miniatura)
-        │
-        └── Pessoa clica              ➜  redireciona p/ convitia.com.br/envelope/kelvinebruna
+index.html   →  ENVELOPE  (capa lacrada, "toque para abrir") + miniatura do WhatsApp
+      │
+      └── ao tocar, a aba abre e leva para ↓
+convite.html →  CONVITE   (hero com foto, contagem regressiva, cerimônia, festa,
+                           nossa história, confirmação de presença, presentes, traje)
 ```
 
-> **Por que precisa dessa página no meio?** O WhatsApp lê as meta tags (`og:`) da URL
-> que você cola e **não segue redirecionamentos nem executa JavaScript**. Então, para
-> escolher a miniatura, ela precisa estar nessa página-capa — que é o link que você
-> divulga.
+O link que você compartilha continua sendo:
+
+```
+https://kelvingarcia.github.io/convite-casamento/
+```
+
+Ao compartilhar no WhatsApp, ele mostra a **foto de vocês** com o texto
+personalizado (as meta tags `og:` no topo do `index.html`), e ao tocar a pessoa
+cai no envelope e depois no convite.
 
 ---
 
 ## 📁 Arquivos
 
 ```
-index.html                  → a página-capa (meta tags da miniatura + redirecionamento)
-og-image.jpg                → a miniatura otimizada para o WhatsApp (1200x1200, ~190 KB)
-assets/foto-original.jpeg   → a foto original (backup, caso queira gerar outra versão)
-scripts/preparar-imagem.py  → script que gera a og-image.jpg a partir da foto original
-.nojekyll                   → evita o processamento do Jekyll no GitHub Pages
+index.html                        → página do ENVELOPE (capa + meta tags da miniatura)
+convite.html                      → página do CONVITE (todas as informações)
+og-image.jpg                      → miniatura para o WhatsApp (1200x1200)
+assets/foto-hero.jpg              → foto vertical usada na capa do convite
+assets/foto-duo.jpg               → versão em duotone verde-oliva (fundo de seção)
+assets/foto-original.jpeg         → foto original (backup / para gerar novas versões)
+scripts/preparar-imagem.py        → gera a og-image.jpg (miniatura do WhatsApp)
+scripts/preparar-imagens-convite.py → gera foto-hero.jpg e foto-duo.jpg
+.nojekyll                         → evita o processamento do Jekyll no GitHub Pages
 ```
 
-O link final que você vai compartilhar será:
-
-```
-https://kelvingarcia.github.io/convite-casamento/
-```
+Paleta: **verde-oliva + creme**, com detalhes em dourado. Fontes: *Cormorant
+Garamond* (títulos) e *Jost* (rótulos), carregadas do Google Fonts.
 
 ---
 
-## ✅ Passos manuais que VOCÊ precisa fazer
+## ✍️ O que ainda falta preencher (dados reais)
 
-O código já está pronto e no repositório. Faltam só estes passos no site do GitHub
-(feitos uma única vez):
+A estrutura, o design e as animações estão prontos. Alguns dados ainda estão como
+**"a confirmar"** porque dependem de vocês. Abra o `convite.html` e procure pelos
+comentários **`EDITAR:`** — cada um marca um ponto a completar:
 
-### 1. Levar este código para a branch `main`
-Os arquivos estão na branch `claude/personalized-link-thumbnail-aa7hsf`. O GitHub Pages
-publica a partir de uma branch (normalmente a `main`). Faça o merge:
+- **Cerimônia e festa:** horário, nome do local, endereço e o link do Google Maps.
+- **Contagem regressiva:** o horário exato do casamento (hoje está às 16h como base).
+- **Cidade/estado** exibidos na capa (hoje: *São Paulo · SP*).
+- **Mensagem de convite / versículo** — troque pelo texto de vocês.
+- **Nossa história** — os marcos e textos da linha do tempo.
+- **Confirmação de presença** — o número de WhatsApp (`data-whatsapp="55DDXXXXXXXXX"`
+  no botão) e a data limite.
+- **Lista de presentes** — o link da lista ou a chave PIX.
+- **Traje** e **hashtag** (`#KelvineBruna`).
 
-- Abra um Pull Request dessa branch para a `main` e faça o merge, **ou**
-- Se preferir, defina a própria branch como fonte do Pages no passo seguinte.
+> As etiquetas *"a confirmar"* / *"editar"* aparecem no próprio convite justamente
+> para não esquecermos nenhum campo. Assim que preencher, elas somem.
+
+---
+
+## ✅ Passos para publicar no GitHub Pages
+
+### 1. Levar este código para a branch publicada
+O GitHub Pages publica a partir de uma branch (normalmente a `main`). Faça o merge
+da branch de trabalho para a `main` (via Pull Request) **ou** aponte o Pages para a
+branch onde estão os arquivos.
 
 ### 2. Ativar o GitHub Pages
-No repositório, vá em **Settings → Pages** e configure:
-
+No repositório: **Settings → Pages**
 - **Source:** _Deploy from a branch_
-- **Branch:** `main` (ou a branch onde estão os arquivos) e pasta **`/ (root)`**
-- Clique em **Save**
+- **Branch:** `main` (ou a branch com os arquivos), pasta **`/ (root)`**
+- **Save** e aguarde ~1–2 minutos.
 
-Aguarde ~1 a 2 minutos. O GitHub vai mostrar a mensagem:
-_"Your site is live at https://kelvingarcia.github.io/convite-casamento/"_
+### 3. Testar
+Abra `https://kelvingarcia.github.io/convite-casamento/` — deve aparecer o
+**envelope**; ao tocar, ele abre e mostra o **convite**. ✅
 
-### 3. Testar o link
-- Abra `https://kelvingarcia.github.io/convite-casamento/` no navegador — você deve ser
-  redirecionado automaticamente para o convite no Convitia. ✅
-
-### 4. Forçar/checar a miniatura do WhatsApp
-O WhatsApp guarda a prévia em cache. Antes de divulgar, force a leitura das meta tags:
-
-- Acesse o **depurador do Facebook**: <https://developers.facebook.com/tools/debug/>
-- Cole `https://kelvingarcia.github.io/convite-casamento/` e clique em **Depurar / Scrape Again**
-- Confira se aparece a foto de vocês e o texto _"Kelvin & Bruna vão se casar!"_
-
-> Se você já tinha compartilhado o link antes de ativar tudo, o WhatsApp pode mostrar a
-> versão antiga por um tempo. O _Scrape Again_ acima resolve isso.
-
-### 5. Compartilhar 🎉
-Envie o link `https://kelvingarcia.github.io/convite-casamento/` no WhatsApp e confira a prévia.
+### 4. Forçar a miniatura no WhatsApp
+O WhatsApp guarda a prévia em cache. Antes de divulgar:
+- Acesse <https://developers.facebook.com/tools/debug/>
+- Cole o link e clique em **Depurar / Scrape Again**.
 
 ---
 
-## 🔧 Ajustes opcionais
+## 🔧 Ajustes de imagem
 
-### Trocar a foto da miniatura
+### Trocar as fotos do convite
 1. Substitua `assets/foto-original.jpeg` pela nova foto.
-2. Rode: `python3 scripts/preparar-imagem.py` (precisa de Python 3 + `pip install Pillow`).
-3. Faça commit da nova `og-image.jpg`.
-4. Rode o _Scrape Again_ no depurador do Facebook para atualizar o cache.
-
-### Mudar o texto da miniatura ou o destino do redirecionamento
-Edite o `index.html`. Os pontos ficam bem no topo, comentados:
-- `og:title` / `og:description` → texto da prévia.
-- As URLs `https://convitia.com.br/envelope/kelvinebruna` → destino do redirecionamento.
-
-### Usar um domínio próprio (ex.: `convite.seudominio.com`)
-Se configurar um domínio customizado no GitHub Pages, atualize também as URLs
-`og:url` e `og:image` no `index.html` para o novo domínio (o WhatsApp precisa da URL
-**absoluta** da imagem).
+2. Rode `python3 scripts/preparar-imagens-convite.py` (precisa de `pip install Pillow`).
+3. Para atualizar a miniatura do WhatsApp, rode também `python3 scripts/preparar-imagem.py`.
+4. Faça commit das novas imagens e rode o *Scrape Again* no depurador do Facebook.

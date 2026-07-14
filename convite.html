@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    ============================================================================
+    PÁGINA DO CONVITE (Kelvin & Bruna) — 05 de setembro de 2026
+
+    Página única, em rolagem, com todas as informações do casamento.
+    Chega-se aqui a partir do envelope (index.html).
+
+    >>> ONDE EDITAR OS DADOS <<<
+    Procure pelos comentários "EDITAR:" ao longo do arquivo. Os campos ainda a
+    confirmar aparecem com a etiqueta "a confirmar" para você trocar pelo dado
+    real (local, horário, endereço, WhatsApp de confirmação, presentes etc.).
+    ============================================================================
+  -->
+
+  <title>Kelvin & Bruna · 05.09.2026</title>
+  <meta name="description" content="Kelvin & Bruna vão se casar no dia 05 de setembro de 2026. Veja todos os detalhes do nosso grande dia." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kelvin & Bruna" />
+  <meta property="og:title" content="Kelvin & Bruna · Nosso casamento" />
+  <meta property="og:description" content="05 de setembro de 2026 — veja todos os detalhes do nosso grande dia." />
+  <meta property="og:url" content="https://kelvingarcia.github.io/convite-casamento/convite.html" />
+  <meta property="og:image" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --creme:        #f4f2e8;
+      --creme-2:      #ece9d8;
+      --papel:        #fbfaf4;
+      --oliva:        #556134;
+      --oliva-escuro: #3f4a26;
+      --oliva-claro:  #8a9463;
+      --dourado:      #b79b6b;
+      --tinta:        #2f3720;
+      --linha:        #d8d4c0;
+      --serif: "Cormorant Garamond", Cormorant, Georgia, "Times New Roman", serif;
+      --sans:  "Jost", "Century Gothic", Futura, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--serif);
+      color: var(--tinta);
+      background: var(--creme);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+
+    /* ---------- Tipografia utilitária ---------- */
+    .kicker {
+      font-family: var(--sans);
+      font-weight: 400;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      font-size: .68rem;
+      color: var(--oliva-claro);
+      padding-left: .38em;
+    }
+    .titulo {
+      font-size: clamp(1.9rem, 7vw, 2.6rem);
+      font-weight: 500;
+      color: var(--oliva-escuro);
+      line-height: 1.12;
+    }
+    .subtitulo { font-style: italic; color: var(--dourado); }
+
+    /* ---------- Estrutura ---------- */
+    .wrap { max-width: 600px; margin: 0 auto; }
+    section { padding: 68px 26px; }
+    .centro { text-align: center; }
+
+    /* ---------- Divisor: raminho de oliveira ---------- */
+    .divisor { display: block; width: 132px; height: 26px; margin: 18px auto; color: var(--oliva-claro); }
+    .divisor.mini { width: 96px; margin: 14px auto; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero-foto {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 50% 32%;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(47,55,32,.28) 0%, rgba(47,55,32,0) 26%, rgba(47,55,32,0) 52%, rgba(47,55,32,.62) 84%, rgba(38,44,26,.86) 100%);
+    }
+    .hero-conteudo { position: relative; z-index: 2; padding: 0 24px 54px; width: 100%; }
+    .hero .kicker { color: rgba(255,255,255,.85); }
+    .hero-nomes {
+      font-size: clamp(3.1rem, 15vw, 5rem);
+      font-weight: 500;
+      line-height: .98;
+      margin: 12px 0 4px;
+      text-shadow: 0 2px 20px rgba(30,36,20,.4);
+    }
+    .hero-nomes .e { display: block; font-style: italic; font-size: .42em; color: #e9dcc0; margin: 2px 0; }
+    .hero-data {
+      font-family: var(--sans);
+      letter-spacing: .3em; padding-left: .3em;
+      font-size: .78rem; text-transform: uppercase;
+      margin-top: 12px; color: #fff;
+    }
+    .hero-local-mini { font-family: var(--sans); font-size: .66rem; letter-spacing: .18em; color: rgba(255,255,255,.8); margin-top: 6px; }
+    .scroll-hint {
+      position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+      z-index: 3; color: rgba(255,255,255,.8);
+      animation: quica 2s ease-in-out infinite;
+    }
+    @keyframes quica { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,7px); } }
+
+    /* ---------- Bloco intro ---------- */
+    .intro p.mensagem {
+      font-size: 1.28rem;
+      color: var(--oliva-escuro);
+      max-width: 30em; margin: 0 auto;
+    }
+    .intro .verso { font-style: italic; color: var(--oliva-claro); margin-top: 22px; font-size: 1.05rem; }
+
+    /* faixa creme alternada */
+    .faixa { background: var(--creme-2); }
+
+    /* ---------- Contagem regressiva ---------- */
+    .contagem { display: flex; justify-content: center; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+    .cont-box {
+      background: var(--papel);
+      border: 1px solid var(--linha);
+      border-radius: 10px;
+      min-width: 72px; padding: 14px 8px;
+    }
+    .cont-num { font-size: 2.1rem; font-weight: 500; color: var(--oliva); line-height: 1; }
+    .cont-lab { font-family: var(--sans); font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; color: var(--oliva-claro); margin-top: 7px; }
+    .quando-linha { font-family: var(--sans); letter-spacing: .12em; font-size: .82rem; color: var(--oliva); margin-top: 8px; text-transform: uppercase; }
+
+    /* ---------- Cartões de detalhes ---------- */
+    .cartoes { display: grid; gap: 20px; margin-top: 28px; }
+    .cartao {
+      background: var(--papel);
+      border: 1px solid var(--linha);
+      border-radius: 14px;
+      padding: 30px 24px;
+      text-align: center;
+    }
+    .cartao .ico { color: var(--oliva); margin: 0 auto 14px; }
+    .cartao h3 { font-size: 1.5rem; color: var(--oliva-escuro); font-weight: 500; }
+    .cartao .quando { font-family: var(--sans); letter-spacing: .14em; text-transform: uppercase; font-size: .66rem; color: var(--oliva-claro); margin: 8px 0 14px; }
+    .cartao .linha-info { margin: 3px 0; font-size: 1.08rem; color: var(--tinta); }
+    .cartao .end { color: var(--oliva-claro); font-size: .98rem; }
+
+    .chip {
+      display: inline-block;
+      font-family: var(--sans); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase;
+      color: #8a7b4a; background: #efe7d0; border: 1px dashed #cdb98a;
+      padding: 3px 9px; border-radius: 20px; vertical-align: middle;
+    }
+
+    /* ---------- Botões ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: .55em;
+      font-family: var(--sans); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase;
+      padding: 12px 26px; border-radius: 40px;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--oliva);
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+      margin-top: 18px;
+    }
+    .btn-solido { background: var(--oliva); color: var(--creme); }
+    .btn-solido:hover { background: var(--oliva-escuro); }
+    .btn-linha { background: transparent; color: var(--oliva); }
+    .btn-linha:hover { background: var(--oliva); color: var(--creme); }
+    .btn:active { transform: translateY(1px); }
+
+    /* ---------- Nossa história ---------- */
+    .historia-foto {
+      width: 100%; height: 380px; object-fit: cover; object-position: 50% 30%;
+      border-radius: 16px; margin-top: 8px;
+    }
+    .timeline { margin-top: 30px; position: relative; padding-left: 30px; text-align: left; }
+    .timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--linha); }
+    .evento { position: relative; padding-bottom: 26px; }
+    .evento:last-child { padding-bottom: 0; }
+    .evento::before {
+      content: ""; position: absolute; left: -30px; top: 5px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--creme); border: 2px solid var(--oliva); margin-left: 1px;
+    }
+    .evento .quando-min { font-family: var(--sans); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dourado); }
+    .evento h4 { font-size: 1.35rem; color: var(--oliva-escuro); font-weight: 500; margin: 2px 0 4px; }
+    .evento p { color: var(--tinta); }
+
+    /* ---------- Momento (foto grande) ---------- */
+    .moldura { padding: 12px; background: var(--papel); border: 1px solid var(--linha); border-radius: 16px; }
+    .moldura img { border-radius: 8px; width: 100%; }
+
+    /* ---------- RSVP / presentes ---------- */
+    .bloco-escuro {
+      background: linear-gradient(160deg, var(--oliva) 0%, var(--oliva-escuro) 100%);
+      color: var(--creme);
+    }
+    .bloco-escuro .kicker { color: #d7d2ba; }
+    .bloco-escuro .titulo { color: #fff; }
+    .bloco-escuro p { color: #e8e6d5; }
+    .bloco-escuro .divisor { color: #b9c090; }
+    .nota { font-family: var(--sans); font-size: .68rem; letter-spacing: .06em; color: var(--oliva-claro); margin-top: 12px; }
+    .bloco-escuro .nota { color: #c9ccac; }
+
+    /* ---------- Rodapé ---------- */
+    footer { background: var(--creme-2); text-align: center; padding: 56px 26px 46px; }
+    .monograma {
+      font-family: var(--serif); font-style: italic; font-weight: 600;
+      font-size: 2.2rem; color: var(--oliva);
+    }
+    .monograma .amp { color: var(--dourado); font-size: .7em; }
+    .hashtag { font-family: var(--sans); letter-spacing: .2em; font-size: .8rem; color: var(--oliva-escuro); margin-top: 14px; text-transform: uppercase; }
+    .assinatura { font-style: italic; color: var(--oliva-claro); margin-top: 18px; font-size: 1.1rem; }
+    .link-topo { display:inline-block; margin-top: 26px; font-family: var(--sans); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--oliva-claro); text-decoration: none; }
+
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visivel { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scroll-hint, .hero-nomes { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (min-width: 620px) {
+      .cartoes { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sprite de ícones (raminho de oliveira + ícones das seções) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ramo" viewBox="0 0 120 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+        <path d="M6 12 H114" />
+        <g fill="currentColor" stroke="none">
+          <ellipse cx="60" cy="7"  rx="3.4" ry="1.5" transform="rotate(-32 60 7)"/>
+          <ellipse cx="60" cy="17" rx="3.4" ry="1.5" transform="rotate(32 60 17)"/>
+        </g>
+        <path d="M40 12 q-8 -9 -18 -8 q7 6 18 8Z" fill="currentColor" stroke="none"/>
+        <path d="M40 12 q-8 9 -18 8 q7 -6 18 -8Z" fill="currentColor" stroke="none"/>
+        <path d="M80 12 q8 -9 18 -8 q-7 6 -18 8Z" fill="currentColor" stroke="none"/>
+        <path d="M80 12 q8 9 18 8 q-7 -6 -18 -8Z" fill="currentColor" stroke="none"/>
+        <circle cx="27" cy="4.5" r="1.7" fill="currentColor" stroke="none"/>
+        <circle cx="93" cy="19.5" r="1.7" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- ============================= HERO ============================= -->
+  <header class="hero">
+    <img class="hero-foto" src="assets/foto-hero.jpg" alt="Kelvin e Bruna de mãos dadas" />
+    <div class="hero-conteudo">
+      <p class="kicker">Vamos nos casar</p>
+      <h1 class="hero-nomes">Kelvin<span class="e">&amp;</span>Bruna</h1>
+      <p class="hero-data">Sábado · 05 de setembro de 2026</p>
+      <!-- EDITAR: cidade/estado do casamento -->
+      <p class="hero-local-mini">São Paulo · SP</p>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </header>
+
+  <!-- ============================= INTRO ============================= -->
+  <section class="intro centro">
+    <div class="wrap reveal">
+      <p class="kicker">Com alegria</p>
+      <svg class="divisor" aria-hidden="true"><use href="#ramo"/></svg>
+      <!-- EDITAR: mensagem de convite / versículo, do jeito de vocês -->
+      <p class="mensagem">Com o coração cheio de gratidão e a bênção de nossas famílias, convidamos você para celebrar conosco o dia em que diremos <em>sim</em> e daremos início à nossa história a dois.</p>
+      <p class="verso">“E acima de tudo isto, revesti-vos do amor, que é o vínculo da perfeição.”</p>
+    </div>
+  </section>
+
+  <!-- ========================= CONTAGEM ========================= -->
+  <section class="faixa centro">
+    <div class="wrap reveal">
+      <p class="kicker">Contagem regressiva</p>
+      <svg class="divisor mini" aria-hidden="true"><use href="#ramo"/></svg>
+      <p class="titulo">Faltam pouco para o grande dia</p>
+      <div class="contagem" id="contagem" role="timer" aria-live="off">
+        <div class="cont-box"><div class="cont-num" id="c-dias">--</div><div class="cont-lab">Dias</div></div>
+        <div class="cont-box"><div class="cont-num" id="c-horas">--</div><div class="cont-lab">Horas</div></div>
+        <div class="cont-box"><div class="cont-num" id="c-min">--</div><div class="cont-lab">Minutos</div></div>
+        <div class="cont-box"><div class="cont-num" id="c-seg">--</div><div class="cont-lab">Segundos</div></div>
+      </div>
+      <p class="quando-linha" id="c-msg">05 de setembro de 2026</p>
+    </div>
+  </section>
+
+  <!-- ========================= QUANDO & ONDE ========================= -->
+  <section class="centro">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">Quando &amp; onde</p>
+        <svg class="divisor" aria-hidden="true"><use href="#ramo"/></svg>
+        <p class="titulo">O nosso grande dia</p>
+      </div>
+
+      <div class="cartoes">
+        <!-- ===== CERIMÔNIA ===== -->
+        <div class="cartao reveal">
+          <svg class="ico" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="30" r="8"/><circle cx="30" cy="30" r="8"/>
+            <path d="M18 22c0-4 1-8 0-12M30 22c0-4-1-8 0-12"/>
+          </svg>
+          <h3>Cerimônia</h3>
+          <p class="quando">Sábado, 05 de setembro de 2026</p>
+          <!-- EDITAR: horário da cerimônia -->
+          <p class="linha-info"><strong>Horário</strong> · <span class="chip">a confirmar</span></p>
+          <!-- EDITAR: nome do local e endereço da cerimônia -->
+          <p class="linha-info">Local da cerimônia <span class="chip">a confirmar</span></p>
+          <p class="end">Endereço a confirmar</p>
+          <!-- EDITAR: link do Google Maps do local -->
+          <a class="btn btn-linha" href="https://www.google.com/maps" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Ver no mapa
+          </a>
+        </div>
+
+        <!-- ===== FESTA / RECEPÇÃO ===== -->
+        <div class="cartao reveal">
+          <svg class="ico" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 6h16l-2 10a6 6 0 0 1-12 0L16 6Z"/><path d="M24 22v12"/><path d="M17 40h14"/>
+          </svg>
+          <h3>Recepção</h3>
+          <p class="quando">Logo após a cerimônia</p>
+          <!-- EDITAR: horário da festa -->
+          <p class="linha-info"><strong>Horário</strong> · <span class="chip">a confirmar</span></p>
+          <!-- EDITAR: nome do local e endereço da festa -->
+          <p class="linha-info">Local da festa <span class="chip">a confirmar</span></p>
+          <p class="end">Endereço a confirmar</p>
+          <!-- EDITAR: link do Google Maps do local -->
+          <a class="btn btn-linha" href="https://www.google.com/maps" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Ver no mapa
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= NOSSA HISTÓRIA ========================= -->
+  <section class="faixa centro">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">De nós dois</p>
+        <svg class="divisor" aria-hidden="true"><use href="#ramo"/></svg>
+        <p class="titulo">Nossa história</p>
+      </div>
+      <img class="historia-foto reveal" src="assets/foto-duo.jpg" alt="Kelvin e Bruna" />
+      <!-- EDITAR: substitua os marcos e textos pela história de vocês -->
+      <div class="timeline">
+        <div class="evento reveal">
+          <p class="quando-min">O começo</p>
+          <h4>Quando tudo começou</h4>
+          <p>Conte aqui como vocês se conheceram — o lugar, a data, aquele primeiro olhar. <span class="chip">editar</span></p>
+        </div>
+        <div class="evento reveal">
+          <p class="quando-min">O pedido</p>
+          <h4>O “quer casar comigo?”</h4>
+          <p>O momento em que a pergunta mais esperada foi feita. <span class="chip">editar</span></p>
+        </div>
+        <div class="evento reveal">
+          <p class="quando-min">05 · 09 · 2026</p>
+          <h4>O nosso “sim”</h4>
+          <p>E agora chegou a hora de celebrar ao lado de quem amamos. Você faz parte dessa história.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= MOMENTO (foto) ========================= -->
+  <section class="centro">
+    <div class="wrap reveal">
+      <div class="moldura">
+        <img src="assets/foto-hero.jpg" alt="Kelvin e Bruna" />
+      </div>
+      <svg class="divisor mini" aria-hidden="true" style="margin-top:22px"><use href="#ramo"/></svg>
+      <p class="kicker">Kelvin &amp; Bruna</p>
+    </div>
+  </section>
+
+  <!-- ========================= CONFIRMAÇÃO (RSVP) ========================= -->
+  <section class="bloco-escuro centro">
+    <div class="wrap reveal">
+      <p class="kicker">Presença</p>
+      <svg class="divisor" aria-hidden="true"><use href="#ramo"/></svg>
+      <p class="titulo">Confirme sua presença</p>
+      <p style="max-width:28em;margin:14px auto 0">Sua presença é o presente que mais queremos. Para nos ajudar a organizar tudo com carinho, confirme até a data combinada.</p>
+      <!-- EDITAR: número de WhatsApp (formato 55DDXXXXXXXXX) e a data limite -->
+      <a class="btn btn-solido" style="border-color:#e8e6d5;background:var(--creme);color:var(--oliva-escuro)" href="#" data-whatsapp="55DDXXXXXXXXX" id="btn-rsvp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.1 2.6.9l.6-.7c.2-.2.4-.2.6-.1l1.9 1c.3.1.4.2.5.3.1.3.1.9-.1 1.5Z"/></svg>
+        Confirmar pelo WhatsApp
+      </a>
+      <p class="nota">Configure o número de WhatsApp e a data limite de confirmação.</p>
+    </div>
+  </section>
+
+  <!-- ========================= PRESENTES ========================= -->
+  <section class="centro">
+    <div class="wrap reveal">
+      <p class="kicker">Com carinho</p>
+      <svg class="divisor" aria-hidden="true"><use href="#ramo"/></svg>
+      <p class="titulo">Lista de presentes</p>
+      <p style="max-width:28em;margin:14px auto 0;color:var(--oliva-escuro)">Se quiser nos presentear, reunimos algumas sugestões com todo o cuidado. O seu gesto vai nos ajudar a começar essa nova fase.</p>
+      <!-- EDITAR: link da lista de presentes ou chave PIX -->
+      <a class="btn btn-linha" href="#" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7S11 2 8 2 5 5 8 7m4 0s1-5 4-5 3 3 0 5"/></svg>
+        Ver lista de presentes
+      </a>
+      <p class="nota">Adicione o link da lista ou a chave PIX. <span class="chip">a confirmar</span></p>
+    </div>
+  </section>
+
+  <!-- ========================= TRAJE ========================= -->
+  <section class="faixa centro">
+    <div class="wrap reveal">
+      <p class="kicker">Dress code</p>
+      <svg class="divisor" aria-hidden="true"><use href="#ramo"/></svg>
+      <p class="titulo">Traje</p>
+      <!-- EDITAR: traje sugerido -->
+      <p style="max-width:26em;margin:14px auto 0;color:var(--oliva-escuro)">Esporte fino <span class="chip">a confirmar</span></p>
+      <p class="nota">Uma sugestão para vocês virem lindos como sempre.</p>
+    </div>
+  </section>
+
+  <!-- ============================= RODAPÉ ============================= -->
+  <footer>
+    <p class="monograma">K <span class="amp">&amp;</span> B</p>
+    <svg class="divisor mini" aria-hidden="true"><use href="#ramo"/></svg>
+    <p class="hero-data" style="color:var(--oliva)">05 · 09 · 2026</p>
+    <!-- EDITAR: hashtag do casal -->
+    <p class="hashtag">#KelvineBruna</p>
+    <p class="assinatura">Esperamos por você.</p>
+    <a class="link-topo" href="#">↑ Voltar ao topo</a>
+  </footer>
+
+  <script>
+    /* ---------- Contagem regressiva ---------- */
+    (function () {
+      // EDITAR: data e horário do casamento (fuso de Brasília, -03:00)
+      var alvo = new Date('2026-09-05T16:00:00-03:00').getTime();
+      var el = {
+        dias: document.getElementById('c-dias'),
+        horas: document.getElementById('c-horas'),
+        min: document.getElementById('c-min'),
+        seg: document.getElementById('c-seg'),
+        msg: document.getElementById('c-msg')
+      };
+      function dois(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var t = alvo - Date.now();
+        if (t <= 0) {
+          el.dias.textContent = '00'; el.horas.textContent = '00';
+          el.min.textContent = '00'; el.seg.textContent = '00';
+          el.msg.textContent = 'Hoje é o grande dia!';
+          clearInterval(timer);
+          return;
+        }
+        var s = Math.floor(t / 1000);
+        el.dias.textContent  = Math.floor(s / 86400);
+        el.horas.textContent = dois(Math.floor(s % 86400 / 3600));
+        el.min.textContent   = dois(Math.floor(s % 3600 / 60));
+        el.seg.textContent   = dois(s % 60);
+      }
+      tick();
+      var timer = setInterval(tick, 1000);
+    })();
+
+    /* ---------- Botão de WhatsApp (RSVP) ---------- */
+    (function () {
+      var btn = document.getElementById('btn-rsvp');
+      if (!btn) return;
+      var num = btn.getAttribute('data-whatsapp') || '';
+      // Só vira link real quando o número for preenchido (não contém "X").
+      if (num && num.indexOf('X') === -1) {
+        var texto = encodeURIComponent('Olá! Confirmo minha presença no casamento de Kelvin e Bruna. 💍');
+        btn.setAttribute('href', 'https://wa.me/' + num + '?text=' + texto);
+        btn.setAttribute('target', '_blank');
+        btn.setAttribute('rel', 'noopener');
+      } else {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          alert('Configure o número de WhatsApp no atributo data-whatsapp do botão (formato 55DDXXXXXXXXX).');
+        });
+      }
+    })();
+
+    /* ---------- Reveal ao rolar ---------- */
+    (function () {
+      var itens = document.querySelectorAll('.reveal');
+      var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduz || !('IntersectionObserver' in window)) {
+        itens.forEach(function (i) { i.classList.add('visivel'); });
+        return;
+      }
+      var obs = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('visivel'); obs.unobserve(en.target); }
+        });
+      }, { threshold: 0.14 });
+      itens.forEach(function (i) { obs.observe(i); });
+    })();
+  </script>
+</body>
+</html>
