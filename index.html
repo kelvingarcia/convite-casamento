@@ -6,298 +6,245 @@
 
   <!--
     ============================================================================
-    PÁGINA DO ENVELOPE (Kelvin & Bruna)
-
-    É a porta de entrada do convite: mostra um envelope lacrado que, ao ser
-    tocado, abre e leva para a página do convite (convite.html).
-
-    As meta tags "og:" abaixo continuam controlando a MINIATURA que aparece ao
-    compartilhar o link no WhatsApp (o WhatsApp lê estas tags e não executa o
-    JavaScript). Se mudar o texto/foto da miniatura, altere aqui.
+    PÁGINA DO ENVELOPE (Kelvin & Bruna) — réplica do Convitia
+    Foto do abraço → "Kelvin & Bruna" (script) → envelope sage com lacre dourado.
+    Ao clicar no envelope, ele abre e leva para o convite (convite.html).
+    As meta tags og: controlam a miniatura do WhatsApp.
     ============================================================================
   -->
 
   <title>Kelvin & Bruna — Nosso convite</title>
-  <meta name="description" content="Toque para abrir o nosso convite de casamento. 05 de setembro de 2026." />
+  <meta name="description" content="Clique para abrir o nosso convite de casamento. 05 de setembro de 2026." />
 
-  <!-- ==== Open Graph — miniatura do WhatsApp / Facebook ==== -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kelvin & Bruna" />
   <meta property="og:title" content="Kelvin & Bruna vão se casar! 💍" />
-  <meta property="og:description" content="Toque para abrir o nosso convite. 05.09.2026" />
+  <meta property="og:description" content="Clique para abrir o nosso convite. 05.09.2026" />
   <meta property="og:url" content="https://kelvingarcia.github.io/convite-casamento/" />
   <meta property="og:image" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
   <meta property="og:image:secure_url" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="1200" />
-  <meta property="og:image:alt" content="Kelvin & Bruna de mãos dadas" />
+  <meta property="og:image:alt" content="Kelvin & Bruna" />
   <meta property="og:locale" content="pt_BR" />
-
-  <!-- ==== Twitter / X ==== -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kelvin & Bruna vão se casar! 💍" />
-  <meta name="twitter:description" content="Toque para abrir o nosso convite. 05.09.2026" />
+  <meta name="twitter:description" content="Clique para abrir o nosso convite. 05.09.2026" />
   <meta name="twitter:image" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-
+  <link rel="stylesheet" href="assets/fontes.css" />
   <style>
     :root {
-      --creme:        #f4f2e8;  /* fundo claro          */
-      --creme-2:      #eae7d7;  /* creme levemente mais escuro */
-      --papel:        #fbfaf4;  /* cartão de dentro     */
-      --oliva:        #556134;  /* verde-oliva (predominante) */
-      --oliva-escuro: #3f4a26;  /* sombras / hover      */
-      --oliva-claro:  #8a9463;  /* texto secundário     */
-      --dourado:      #b79b6b;  /* lacre / detalhes     */
-      --tinta:        #2f3720;  /* texto escuro         */
-      --serif: "Cormorant Garamond", Cormorant, Georgia, "Times New Roman", serif;
-      --sans:  "Jost", "Century Gothic", Futura, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --verde:      #6b7a44;
+      --verde-esc:  #55613a;
+      --verde-claro:#8a9463;
+      --dourado:    #b89a55;
+      --tinta:      #45483b;
+      --amp:        #6c6c60;
+      --bg:         #ffffff;
+      --script: 'The Nautigal', 'Segoe Script', 'Brush Script MT', cursive;
+      --serif:  'Cormorant Garamond', Georgia, 'Times New Roman', serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
       font-family: var(--serif);
       color: var(--tinta);
-      background:
-        radial-gradient(120% 80% at 50% 0%, #faf8ef 0%, var(--creme) 55%, #ece9d8 100%);
+      background: var(--bg);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       text-align: center;
-      padding: 32px 22px;
       overflow-x: hidden;
     }
-    body.saindo { animation: apagar .5s ease forwards; }
+    body.saindo { animation: apagar .55s ease forwards; }
     @keyframes apagar { to { opacity: 0; } }
 
-    .topo {
-      font-family: var(--sans);
+    /* ---------- Foto do topo ---------- */
+    .topo-foto {
+      position: relative;
+      width: 100%;
+      height: 52vh;
+      min-height: 340px;
+    }
+    .topo-foto img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 50% 28%;
+    }
+    .topo-foto::after { /* fade para branco na base */
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 92%);
+    }
+    .ramo-topo {
+      position: absolute; right: 4%; bottom: -6px; width: 165px; height: auto;
+      z-index: 2; opacity: .96;
+    }
+
+    /* ---------- Nomes ---------- */
+    .nomes {
+      font-family: var(--script);
+      color: var(--verde);
+      font-size: clamp(3rem, 15vw, 4.4rem);
       font-weight: 400;
-      letter-spacing: .42em;
-      text-transform: uppercase;
-      font-size: .66rem;
-      color: var(--oliva-claro);
-      margin-bottom: 26px;
-      padding-left: .42em;
+      line-height: 1;
+      margin: 6px 0 26px;
+      position: relative; z-index: 3;
     }
 
     /* ---------- Envelope ---------- */
-    .palco { perspective: 1300px; margin-bottom: 30px; }
+    .palco { perspective: 1200px; margin-bottom: 46px; }
     .envelope-link {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      -webkit-tap-highlight-color: transparent;
-      outline: none;
+      display: block; text-decoration: none; color: inherit;
+      -webkit-tap-highlight-color: transparent; outline: none;
     }
-    .envelope-link:focus-visible .envelope { outline: 2px solid var(--oliva); outline-offset: 14px; border-radius: 6px; }
+    .envelope-link:focus-visible .envelope { outline: 2px solid var(--verde); outline-offset: 14px; border-radius: 6px; }
 
     .envelope {
       position: relative;
-      width: min(84vw, 320px);
-      aspect-ratio: 3 / 2;
+      width: min(76vw, 300px);
+      aspect-ratio: 1 / 0.92;
       transform-style: preserve-3d;
-      animation: flutuar 5.5s ease-in-out infinite;
-      transition: transform .5s ease;
+      transition: transform .45s ease;
     }
-    .envelope-link:hover .envelope { transform: translateY(-4px); }
-    @keyframes flutuar {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-9px); }
-    }
+    .envelope-link:hover .envelope { transform: translateY(-3px); }
 
-    /* fundo do envelope */
     .env-back {
-      position: absolute; inset: 0;
-      background: linear-gradient(150deg, #5d6a3b, #4b5630);
-      border-radius: 8px;
-      box-shadow: 0 26px 50px -18px rgba(47,55,32,.55);
+      position: absolute; inset: 0; border-radius: 7px;
+      background: linear-gradient(150deg, #7c8752, #5f6a3c);
+      box-shadow: 0 26px 46px -20px rgba(60,66,40,.55);
       z-index: 1;
     }
-    /* cartão que sai de dentro (fica escondido quando fechado) */
-    .card {
-      position: absolute;
-      left: 7%; right: 7%;
-      top: 56%;
-      height: 40%;
-      background: var(--papel);
-      border-radius: 5px 5px 3px 3px;
-      box-shadow: 0 10px 26px -14px rgba(47,55,32,.5);
-      z-index: 2;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 15px;
-      overflow: hidden;
+    .env-lining { /* forro claro (triângulo escondido atrás da aba; aparece ao abrir) */
+      position: absolute; left: 0; right: 0; top: 0; height: 56%;
+      background: linear-gradient(160deg, #f3f1e6, #e7e4d3);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      z-index: 4;
     }
-    .card-inner { transform: translateZ(0); }
-    .card-kicker {
-      font-family: var(--sans);
-      letter-spacing: .3em; text-transform: uppercase;
-      font-size: .5rem; color: var(--oliva-claro);
-      margin-bottom: 8px; padding-left: .3em;
-    }
-    .card-nomes {
-      font-size: 1.5rem; line-height: 1.1; color: var(--oliva-escuro);
-      font-weight: 500;
-    }
-    .card-nomes span { font-style: italic; color: var(--dourado); }
-    .card-data {
-      font-family: var(--sans); letter-spacing: .26em;
-      font-size: .54rem; color: var(--oliva-claro); margin-top: 9px; padding-left: .26em;
-    }
-
-    /* frente do envelope (bolso) — esconde o cartão quando fechado */
-    .env-front {
-      position: absolute; inset: 0;
-      background: linear-gradient(160deg, #66744291, #55613400), #59663a;
-      border-radius: 8px;
-      clip-path: polygon(0 46%, 50% 56%, 100% 46%, 100% 100%, 0 100%);
+    .env-pocket {
+      position: absolute; inset: 0; border-radius: 7px;
+      background: linear-gradient(160deg, #778350, #626d3e);
+      clip-path: polygon(0 36%, 50% 60%, 100% 36%, 100% 100%, 0 100%);
       z-index: 3;
-      box-shadow: inset 0 2px 6px rgba(255,255,255,.08);
     }
-    .env-front::after { /* costuras diagonais sutis (dobras do bolso) */
+    .env-pocket::after { /* dobras diagonais do bolso */
       content: ""; position: absolute; inset: 0;
       background:
-        linear-gradient(to top right, transparent 49.5%, rgba(47,55,32,.26) 49.7%, transparent 50%),
-        linear-gradient(to top left,  transparent 49.5%, rgba(47,55,32,.26) 49.7%, transparent 50%);
-      clip-path: polygon(0 46%, 50% 56%, 100% 46%, 100% 100%, 0 100%);
+        linear-gradient(to top right, transparent 49.6%, rgba(52,58,34,.30) 49.8%, transparent 50%),
+        linear-gradient(to top left,  transparent 49.6%, rgba(52,58,34,.30) 49.8%, transparent 50%);
+      clip-path: polygon(0 36%, 50% 60%, 100% 36%, 100% 100%, 0 100%);
     }
-
-    /* aba superior (triângulo) */
     .env-flap {
-      position: absolute; top: 0; left: 0; right: 0; height: 57%;
-      background: linear-gradient(160deg, #6a7845, #566234);
+      position: absolute; top: 0; left: 0; right: 0; height: 56%;
+      background: linear-gradient(158deg, #808c58, #66713f);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transform: rotateX(0deg);
       z-index: 5;
-      box-shadow: 0 3px 8px rgba(47,55,32,.18);
+      box-shadow: 0 3px 8px rgba(52,58,34,.18);
     }
-    /* lacre de cera */
     .seal {
-      position: absolute; left: 50%; top: 53%;
-      width: 62px; height: 62px; margin: -31px 0 0 -31px;
+      position: absolute; left: 50%; top: 52%;
+      width: 66px; height: 66px; margin: -33px 0 0 -33px;
       border-radius: 50%;
       background:
-        radial-gradient(circle at 34% 30%, #cbb27f, var(--dourado) 46%, #967a4c 100%);
-      box-shadow: 0 4px 10px rgba(47,55,32,.4), inset 0 0 0 2px rgba(255,255,255,.22), inset 0 -3px 6px rgba(0,0,0,.25);
-      display: grid; place-items: center;
-      font-family: var(--serif); font-style: italic; font-weight: 600;
-      font-size: 1.05rem; color: #4a3d22;
-      text-shadow: 0 1px 0 rgba(255,255,255,.25);
+        radial-gradient(circle at 36% 30%, #d8bf87, var(--dourado) 46%, #8f7440 100%);
+      box-shadow: 0 5px 12px rgba(52,58,34,.42), inset 0 0 0 2px rgba(255,255,255,.18), inset 0 -4px 7px rgba(0,0,0,.28);
       z-index: 6;
     }
+    .seal::before { /* relevo interno liso do lacre */
+      content: ""; position: absolute; inset: 9px; border-radius: 50%;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,.28), inset 0 -2px 4px rgba(255,255,255,.25);
+    }
+    .clique {
+      position: absolute; left: 0; right: 0; top: 70%;
+      font-family: var(--script); color: #fff;
+      font-size: 1.55rem; z-index: 4;
+      text-shadow: 0 1px 4px rgba(40,44,26,.35);
+      pointer-events: none;
+    }
 
-    /* ----- animação de abertura ----- */
-    .envelope.abrindo { animation: none; }
-    .envelope.abrindo .env-flap { animation: abrir-aba 2.1s cubic-bezier(.5,.05,.25,1) forwards; }
-    .envelope.abrindo .seal     { animation: sumir-lacre .5s ease forwards; }
-    .envelope.abrindo .card     { animation: sair-cartao 2.1s cubic-bezier(.5,.05,.25,1) forwards; }
-    .envelope.abrindo .env-back { animation: subir-tudo 2.1s ease forwards; }
-
+    /* animação de abertura */
+    .envelope.abrindo .env-flap { animation: abrir-aba 1.15s cubic-bezier(.5,.05,.25,1) forwards; }
+    .envelope.abrindo .seal     { animation: sumir .4s ease forwards; }
+    .envelope.abrindo .clique   { animation: sumir .3s ease forwards; }
     @keyframes abrir-aba {
       0%   { transform: rotateX(0deg);   z-index: 5; }
-      28%  { transform: rotateX(178deg); z-index: 5; }
-      29%  { z-index: 0; }
-      100% { transform: rotateX(178deg); z-index: 0; }
+      55%  { transform: rotateX(172deg); z-index: 5; }
+      56%  { z-index: 0; }
+      100% { transform: rotateX(172deg); z-index: 0; }
     }
-    @keyframes sumir-lacre {
-      to { opacity: 0; transform: scale(.6); }
-    }
-    @keyframes sair-cartao {
-      0%,20% { transform: translateY(0)      scale(1);    z-index: 2; }
-      26%    { transform: translateY(0)      scale(1);    z-index: 8; }
-      72%    { transform: translateY(-150%)  scale(1);    z-index: 8; }
-      100%   { transform: translateY(-162%)  scale(1.05); z-index: 8; }
-    }
-    @keyframes subir-tudo {
-      0%,60% { transform: translateY(0); }
-      100%   { transform: translateY(6%); }
-    }
-
-    .toque {
-      font-family: var(--sans);
-      letter-spacing: .3em; text-transform: uppercase;
-      font-size: .64rem; color: var(--oliva);
-      padding-left: .3em;
-      display: inline-flex; align-items: center; gap: .7em;
-      animation: pulsar 2.4s ease-in-out infinite;
-    }
-    .toque .ponto { width: 5px; height: 5px; border-radius: 50%; background: var(--dourado); display: inline-block; }
-    @keyframes pulsar { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-    .envelope.abrindo ~ .toque { opacity: 0; transition: opacity .4s ease; }
-
-    .rodape {
-      margin-top: 34px;
-      font-family: var(--sans); font-size: .62rem; letter-spacing: .12em;
-      color: var(--oliva-claro);
-    }
+    @keyframes sumir { to { opacity: 0; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .envelope { animation: none; }
-      .toque { animation: none; opacity: .8; }
+      .envelope.abrindo .env-flap { animation-duration: .01s; }
     }
   </style>
 </head>
 <body>
-  <p class="topo">Convite de casamento</p>
+  <!-- sprite: raminho de folhas (aquarela) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ramo" viewBox="0 0 210 140">
+      <path d="M12 128 C58 112 96 82 126 50 C150 24 178 14 202 10" fill="none" stroke="#6f7d47" stroke-width="2.2" stroke-linecap="round"/>
+      <g>
+        <g fill="#7c8a4f">
+          <ellipse cx="40" cy="96"  rx="19" ry="6.5" transform="rotate(-62 40 96)"/>
+          <ellipse cx="70" cy="78"  rx="20" ry="6.8" transform="rotate(-60 70 78)"/>
+          <ellipse cx="99" cy="58"  rx="20" ry="6.8" transform="rotate(-58 99 58)"/>
+          <ellipse cx="128" cy="40" rx="19" ry="6.5" transform="rotate(-54 128 40)"/>
+          <ellipse cx="156" cy="26" rx="17" ry="6"   transform="rotate(-50 156 26)"/>
+        </g>
+        <g fill="#93a066">
+          <ellipse cx="56" cy="104" rx="19" ry="6.5" transform="rotate(-14 56 104)"/>
+          <ellipse cx="86" cy="86"  rx="20" ry="6.8" transform="rotate(-12 86 86)"/>
+          <ellipse cx="115" cy="66" rx="20" ry="6.8" transform="rotate(-10 115 66)"/>
+          <ellipse cx="143" cy="48" rx="18" ry="6.3" transform="rotate(-8 143 48)"/>
+          <ellipse cx="169" cy="32" rx="16" ry="5.6" transform="rotate(-6 169 32)"/>
+        </g>
+        <ellipse cx="196" cy="10" rx="15" ry="5.6" transform="rotate(-40 196 10)" fill="#7c8a4f"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="topo-foto">
+    <img src="assets/envelope-abraco.jpg" alt="Kelvin e Bruna se abraçando" />
+    <svg class="ramo-topo" viewBox="0 0 210 140" aria-hidden="true"><use href="#ramo"/></svg>
+  </div>
+
+  <h1 class="nomes">Kelvin &amp; Bruna</h1>
 
   <div class="palco">
     <a class="envelope-link" id="abrir" href="convite.html" aria-label="Abrir o convite de Kelvin e Bruna">
       <div class="envelope" id="envelope">
         <div class="env-back"></div>
-
-        <div class="card">
-          <div class="card-inner">
-            <p class="card-kicker">Você é nosso convidado</p>
-            <p class="card-nomes">Kelvin <span>&amp;</span> Bruna</p>
-            <p class="card-data">05 · 09 · 2026</p>
-          </div>
-        </div>
-
-        <div class="env-front"></div>
-
+        <div class="env-lining"></div>
+        <div class="env-pocket"></div>
         <div class="env-flap"></div>
-        <div class="seal" aria-hidden="true">K<span style="font-size:.7em">&amp;</span>B</div>
+        <div class="seal" aria-hidden="true"></div>
+        <p class="clique">Clique para abrir</p>
       </div>
     </a>
   </div>
-
-  <p class="toque" id="toque"><span class="ponto"></span> Toque para abrir <span class="ponto"></span></p>
-
-  <p class="rodape">Kelvin &amp; Bruna · 2026</p>
 
   <script>
     (function () {
       var link = document.getElementById('abrir');
       var envelope = document.getElementById('envelope');
-      var toque = document.getElementById('toque');
       var destino = link.getAttribute('href');
-      var indoAbrir = false;
-
+      var indo = false;
       var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       link.addEventListener('click', function (e) {
-        // Sem JS o link já leva ao convite; com JS tocamos a animação antes.
-        if (indoAbrir) return;
+        if (indo) return;
         e.preventDefault();
-        indoAbrir = true;
-
+        indo = true;
         if (reduz) { window.location.href = destino; return; }
-
         envelope.classList.add('abrindo');
-        if (toque) { toque.style.opacity = '0'; }
-
-        // Ao fim da animação, transição suave para o convite.
-        window.setTimeout(function () { document.body.classList.add('saindo'); }, 1750);
-        window.setTimeout(function () { window.location.href = destino; }, 2250);
+        window.setTimeout(function () { document.body.classList.add('saindo'); }, 900);
+        window.setTimeout(function () { window.location.href = destino; }, 1400);
       });
     })();
   </script>
