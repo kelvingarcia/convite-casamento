@@ -1,128 +1,103 @@
-# 💍 Convite de Casamento — Kelvin & Bruna
+# 💍 Convite Kelvin & Bruna — link com miniatura personalizada (WhatsApp)
 
-Site estático de convite de casamento com **link e miniatura personalizados por convidado**.
-Cada convidado recebe um link próprio (ex: `seusite.com/convite/maria-e-familia/`) e, ao
-compartilhar no **WhatsApp**, a prévia mostra o nome dele:
+Este repositório publica uma **página-capa** no GitHub Pages que serve para:
 
-> **Maria e Família, você está convidado(a)! 💍**
-> Kelvin & Bruna vão se casar em 05/09/2026...
-> _[imagem do casal]_
+1. **Controlar a miniatura** que aparece quando o link é compartilhado no WhatsApp
+   (usando a foto de vocês, em vez da prévia padrão).
+2. **Redirecionar** quem clica para o convite real no Convitia:
+   👉 `https://convitia.com.br/envelope/kelvinebruna`
+
+Ou seja: você compartilha **o link do GitHub Pages**, o WhatsApp mostra a **sua foto**
+com o texto personalizado, e ao tocar a pessoa cai direto no convite do Convitia.
+
+```
+Link compartilhado (GitHub Pages)
+        │
+        ├── WhatsApp lê as meta tags  ➜  mostra a FOTO + texto  (miniatura)
+        │
+        └── Pessoa clica              ➜  redireciona p/ convitia.com.br/envelope/kelvinebruna
+```
+
+> **Por que precisa dessa página no meio?** O WhatsApp lê as meta tags (`og:`) da URL
+> que você cola e **não segue redirecionamentos nem executa JavaScript**. Então, para
+> escolher a miniatura, ela precisa estar nessa página-capa — que é o link que você
+> divulga.
 
 ---
 
-## ⚠️ Por que existe um passo de "build"?
-
-O WhatsApp (e Facebook, Telegram, etc.) **não executa JavaScript** quando gera a miniatura.
-Ele lê apenas o HTML "cru" que o servidor entrega. Por isso **não dá** para personalizar a
-prévia via JS no navegador — a prévia sairia sempre igual.
-
-A solução é **gerar uma página HTML pronta para cada convidado**, com as meta tags
-[Open Graph](https://ogp.me/) (`og:title`, `og:description`) já preenchidas. É exatamente
-o que o script de build faz. O site continua 100% estático (sem servidor).
-
----
-
-## 📁 Estrutura
+## 📁 Arquivos
 
 ```
-config.json          → Todos os dados: noivos, data, local, WhatsApp e lista de convidados
-template.html        → Modelo da página do convite (com {{marcadores}} e CSS embutido)
-scripts/
-  ├── gerar-og.py    → Gera a imagem fixa da miniatura (dist/og-image.png)
-  └── gerar.mjs      → Gera uma página HTML por convidado em dist/
-dist/                → SAÍDA pronta para hospedar (gerada pelos scripts)
-  ├── index.html                     → página genérica (sem convidado)
-  ├── og-image.png                   → imagem da miniatura (1200x630)
-  └── convite/<slug>/index.html      → página personalizada de cada convidado
+index.html                  → a página-capa (meta tags da miniatura + redirecionamento)
+og-image.jpg                → a miniatura otimizada para o WhatsApp (1200x1200, ~190 KB)
+assets/foto-original.jpeg   → a foto original (backup, caso queira gerar outra versão)
+scripts/preparar-imagem.py  → script que gera a og-image.jpg a partir da foto original
+.nojekyll                   → evita o processamento do Jekyll no GitHub Pages
+```
+
+O link final que você vai compartilhar será:
+
+```
+https://kelvingarcia.github.io/convite-casamento/
 ```
 
 ---
 
-## 🚀 Como usar
+## ✅ Passos manuais que VOCÊ precisa fazer
 
-### 1. Ajuste os seus dados em `config.json`
+O código já está pronto e no repositório. Faltam só estes passos no site do GitHub
+(feitos uma única vez):
 
-```jsonc
-{
-  "baseUrl": "https://SEU-DOMINIO.com",   // ← IMPORTANTE: seu domínio real (sem barra no fim)
-  "noivos": "Kelvin & Bruna",
-  "dataExtenso": "05 de setembro de 2026",
-  "dataCurta": "05/09/2026",
-  "dataISO": "2026-09-05T16:00:00",        // usado na contagem regressiva
-  "horario": "16h",
-  "local": "Local a definir",
-  "whatsappConfirmacao": "5599999999999",  // número que recebe as confirmações (com DDI 55)
-  "convidados": [
-    { "slug": "maria-e-familia", "nome": "Maria e Família" },
-    { "slug": "joao-silva",      "nome": "João Silva" }
-  ]
-}
-```
+### 1. Levar este código para a branch `main`
+Os arquivos estão na branch `claude/personalized-link-thumbnail-aa7hsf`. O GitHub Pages
+publica a partir de uma branch (normalmente a `main`). Faça o merge:
 
-- **`baseUrl`** precisa ser o domínio real e público, porque o WhatsApp exige a **URL absoluta**
-  da imagem. Enquanto estiver `SEU-DOMINIO.com`, a miniatura não aparece.
-- Cada convidado tem um **`slug`** (parte do link, sem espaços/acentos) e um **`nome`**
-  (exibido na página e na prévia). Para adicionar convidados, é só incluir novos itens na lista.
+- Abra um Pull Request dessa branch para a `main` e faça o merge, **ou**
+- Se preferir, defina a própria branch como fonte do Pages no passo seguinte.
 
-### 2. Gere o site
+### 2. Ativar o GitHub Pages
+No repositório, vá em **Settings → Pages** e configure:
 
-Precisa de **Node.js** e **Python 3** (com Pillow: `pip install Pillow`).
+- **Source:** _Deploy from a branch_
+- **Branch:** `main` (ou a branch onde estão os arquivos) e pasta **`/ (root)`**
+- Clique em **Save**
 
-```bash
-npm run build      # gera a imagem + todas as páginas
-```
+Aguarde ~1 a 2 minutos. O GitHub vai mostrar a mensagem:
+_"Your site is live at https://kelvingarcia.github.io/convite-casamento/"_
 
-Ou separadamente:
+### 3. Testar o link
+- Abra `https://kelvingarcia.github.io/convite-casamento/` no navegador — você deve ser
+  redirecionado automaticamente para o convite no Convitia. ✅
 
-```bash
-npm run og         # só a imagem da miniatura (dist/og-image.png)
-npm run gerar      # só as páginas HTML
-```
+### 4. Forçar/checar a miniatura do WhatsApp
+O WhatsApp guarda a prévia em cache. Antes de divulgar, force a leitura das meta tags:
 
-### 3. Veja localmente
+- Acesse o **depurador do Facebook**: <https://developers.facebook.com/tools/debug/>
+- Cole `https://kelvingarcia.github.io/convite-casamento/` e clique em **Depurar / Scrape Again**
+- Confira se aparece a foto de vocês e o texto _"Kelvin & Bruna vão se casar!"_
 
-```bash
-npm run preview    # sobe em http://localhost:8080
-```
+> Se você já tinha compartilhado o link antes de ativar tudo, o WhatsApp pode mostrar a
+> versão antiga por um tempo. O _Scrape Again_ acima resolve isso.
 
-Abra `http://localhost:8080/convite/maria-e-familia/` para ver a página de um convidado.
+### 5. Compartilhar 🎉
+Envie o link `https://kelvingarcia.github.io/convite-casamento/` no WhatsApp e confira a prévia.
 
 ---
 
-## 🌐 Como publicar
+## 🔧 Ajustes opcionais
 
-Qualquer hospedagem de site estático serve. A pasta a publicar é **`dist/`**.
+### Trocar a foto da miniatura
+1. Substitua `assets/foto-original.jpeg` pela nova foto.
+2. Rode: `python3 scripts/preparar-imagem.py` (precisa de Python 3 + `pip install Pillow`).
+3. Faça commit da nova `og-image.jpg`.
+4. Rode o _Scrape Again_ no depurador do Facebook para atualizar o cache.
 
-- **GitHub Pages:** em _Settings → Pages_, publique a pasta `dist/` (ou mova o conteúdo para a raiz).
-  Já existe um `dist/.nojekyll` para evitar processamento do Jekyll.
-- **Netlify / Vercel / Cloudflare Pages:** _publish directory_ = `dist`, _build command_ = `npm run build`.
+### Mudar o texto da miniatura ou o destino do redirecionamento
+Edite o `index.html`. Os pontos ficam bem no topo, comentados:
+- `og:title` / `og:description` → texto da prévia.
+- As URLs `https://convitia.com.br/envelope/kelvinebruna` → destino do redirecionamento.
 
-Depois de publicar, o link de cada convidado fica assim:
-
-```
-https://SEU-DOMINIO.com/convite/maria-e-familia/
-```
-
-É esse link que você envia no WhatsApp. 🎉
-
----
-
-## 🔍 Testar a prévia da miniatura
-
-Depois de publicado (com `baseUrl` correto):
-
-- **Facebook / WhatsApp:** https://developers.facebook.com/tools/debug/ — cole o link e clique em
-  _Scrape Again_ para forçar a atualização do cache.
-- **Telegram:** https://t.me/WebpageBot — envie o link.
-
-> 💡 O WhatsApp guarda a prévia em cache. Se você mudar algo, use o depurador do Facebook acima
-> para forçar a re-leitura, senão o WhatsApp pode continuar mostrando a versão antiga.
-
----
-
-## 🎨 Personalizar o visual
-
-- **Página:** edite o `template.html` (as cores estão nas variáveis CSS `:root` no topo).
-- **Imagem da miniatura:** edite `scripts/gerar-og.py` (cores, textos, layout) e rode `npm run og`.
-
-Depois de qualquer alteração, rode `npm run build` novamente.
+### Usar um domínio próprio (ex.: `convite.seudominio.com`)
+Se configurar um domínio customizado no GitHub Pages, atualize também as URLs
+`og:url` e `og:image` no `index.html` para o novo domínio (o WhatsApp precisa da URL
+**absoluta** da imagem).

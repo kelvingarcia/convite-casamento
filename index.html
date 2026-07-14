@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    ============================================================================
+    PÁGINA-CAPA DO CONVITE (Kelvin & Bruna)
+
+    Esta página NÃO mostra o convite. Ela serve para duas coisas:
+      1) Definir a MINIATURA que aparece ao compartilhar o link no WhatsApp
+         (as meta tags "og:" abaixo — o WhatsApp lê isto e NÃO executa o
+         redirecionamento nem o JavaScript).
+      2) REDIRECIONAR quem clica no link para o convite real no Convitia.
+
+    >>> Se um dia mudar o endereço, altere apenas as 3 constantes abaixo <<<
+    ============================================================================
+  -->
+
+  <title>Kelvin & Bruna — Nosso convite</title>
+  <meta name="description" content="Toque para abrir o convite e confirmar sua presença. 05 de setembro de 2026." />
+
+  <!-- Para onde o clique redireciona (o convite de verdade) -->
+  <meta http-equiv="refresh" content="0; url=https://convitia.com.br/envelope/kelvinebruna" />
+
+  <!-- ==== Open Graph — miniatura do WhatsApp / Facebook ==== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kelvin & Bruna" />
+  <meta property="og:title" content="Kelvin & Bruna vão se casar! 💍" />
+  <meta property="og:description" content="Toque para abrir o nosso convite e confirmar sua presença. 05.09.2026 💛" />
+  <meta property="og:url" content="https://kelvingarcia.github.io/convite-casamento/" />
+  <meta property="og:image" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:alt" content="Kelvin & Bruna de mãos dadas" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- ==== Twitter / X ==== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kelvin & Bruna vão se casar! 💍" />
+  <meta name="twitter:description" content="Toque para abrir o nosso convite e confirmar sua presença. 05.09.2026 💛" />
+  <meta name="twitter:image" content="https://kelvingarcia.github.io/convite-casamento/og-image.jpg" />
+
+  <style>
+    :root {
+      --creme: #f7f1e8;
+      --verde: #2f4a3a;
+      --verde-claro: #6e8276;
+      --dourado: #b08d57;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--creme);
+      color: var(--verde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .capa { max-width: 420px; }
+    .kicker {
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      color: var(--verde-claro);
+      margin-bottom: 14px;
+    }
+    .nomes {
+      font-size: clamp(2.2rem, 10vw, 3rem);
+      font-weight: bold;
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 18px;
+      border: 3px solid rgba(176, 141, 87, 0.35);
+      border-top-color: var(--dourado);
+      border-radius: 50%;
+      animation: girar 0.9s linear infinite;
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+    .aviso {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      color: var(--verde-claro);
+      margin-bottom: 20px;
+    }
+    .link {
+      display: inline-block;
+      background: var(--verde);
+      color: var(--creme);
+      text-decoration: none;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      padding: 13px 30px;
+      border-radius: 40px;
+    }
+  </style>
+</head>
+<body>
+  <main class="capa">
+    <p class="kicker">Vamos nos casar</p>
+    <h1 class="nomes">Kelvin &amp; Bruna</h1>
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="aviso">Abrindo o seu convite…</p>
+    <a class="link" href="https://convitia.com.br/envelope/kelvinebruna">Abrir convite agora</a>
+  </main>
+
+  <!-- Redirecionamento imediato (reforça o meta refresh acima) -->
+  <script>
+    window.location.replace("https://convitia.com.br/envelope/kelvinebruna");
+  </script>
+</body>
+</html>
