@@ -1,0 +1,13 @@
+{
+  "name": "convite-casamento",
+  "version": "1.0.0",
+  "description": "Convite de casamento estático com link e miniatura (Open Graph) personalizados por convidado.",
+  "type": "module",
+  "scripts": {
+    "og": "python3 scripts/gerar-og.py",
+    "build": "python3 scripts/gerar-og.py && node scripts/gerar.mjs",
+    "gerar": "node scripts/gerar.mjs",
+    "preview": "node scripts/gerar.mjs && (cd dist && python3 -m http.server 8080)"
+  },
+  "license": "MIT"
+}

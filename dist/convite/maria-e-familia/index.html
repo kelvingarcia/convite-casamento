@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria e Família • Kelvin &amp; Bruna</title>
+  <meta name="description" content="Kelvin &amp; Bruna vão se casar em 05/09/2026. Toque para ver o convite e confirmar sua presença." />
+
+  <!-- ==== Open Graph (miniatura do WhatsApp / Facebook) ==== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kelvin &amp; Bruna" />
+  <meta property="og:title" content="Maria e Família, você está convidado(a)! 💍" />
+  <meta property="og:description" content="Kelvin &amp; Bruna vão se casar em 05/09/2026. Toque para ver o convite e confirmar sua presença." />
+  <meta property="og:url" content="https://SEU-DOMINIO.com/convite/maria-e-familia/" />
+  <meta property="og:image" content="https://SEU-DOMINIO.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- ==== Twitter / X ==== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Maria e Família, você está convidado(a)! 💍" />
+  <meta name="twitter:description" content="Kelvin &amp; Bruna vão se casar em 05/09/2026. Toque para ver o convite e confirmar sua presença." />
+  <meta name="twitter:image" content="https://SEU-DOMINIO.com/og-image.png" />
+
+  <style>
+    :root {
+      --creme: #f7f1e8;
+      --creme-2: #efe6d8;
+      --verde: #2f4a3a;
+      --verde-claro: #6e8276;
+      --dourado: #b08d57;
+      --texto: #3a3a34;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--creme);
+      color: var(--texto);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .cartao {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 48px 24px 64px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .moldura {
+      border: 1px solid var(--dourado);
+      border-radius: 4px;
+      padding: 44px 28px;
+      background:
+        linear-gradient(var(--creme), var(--creme)) padding-box,
+        var(--creme-2);
+      box-shadow: 0 10px 40px rgba(47, 74, 58, 0.08);
+    }
+    .kicker {
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--verde-claro);
+      margin-bottom: 22px;
+    }
+    .saudacao {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.05rem;
+      color: var(--verde-claro);
+      margin-bottom: 6px;
+    }
+    .convidado {
+      font-size: 1.5rem;
+      color: var(--verde);
+      font-style: italic;
+      margin-bottom: 28px;
+      font-weight: bold;
+    }
+    .noivos {
+      font-size: clamp(2.6rem, 12vw, 4rem);
+      color: var(--verde);
+      font-weight: bold;
+      line-height: 1.05;
+      margin: 6px 0 18px;
+    }
+    .divisoria {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--dourado);
+      margin: 18px 0 26px;
+    }
+    .divisoria::before,
+    .divisoria::after {
+      content: "";
+      height: 1px;
+      width: 70px;
+      background: var(--dourado);
+    }
+    .mensagem {
+      font-size: 1.05rem;
+      color: var(--texto);
+      max-width: 460px;
+      margin: 0 auto 30px;
+    }
+    .info { margin: 26px 0; }
+    .info .data {
+      font-size: 1.6rem;
+      color: var(--verde);
+      font-weight: bold;
+    }
+    .info .local {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      color: var(--verde-claro);
+      margin-top: 4px;
+    }
+    .contagem {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    .contagem .bloco {
+      background: var(--creme);
+      border: 1px solid rgba(176, 141, 87, 0.4);
+      border-radius: 8px;
+      padding: 12px 14px;
+      min-width: 68px;
+    }
+    .contagem .num {
+      font-size: 1.7rem;
+      color: var(--verde);
+      font-weight: bold;
+      display: block;
+    }
+    .contagem .rot {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+    }
+    .btn {
+      display: inline-block;
+      background: var(--verde);
+      color: var(--creme);
+      text-decoration: none;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      padding: 15px 34px;
+      border-radius: 40px;
+      margin-top: 12px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { background: #26402f; transform: translateY(-2px); }
+    .rodape {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.78rem;
+      color: var(--verde-claro);
+      margin-top: 34px;
+    }
+  </style>
+</head>
+<body>
+  <main class="cartao">
+    <div class="moldura">
+      <p class="kicker">Vamos nos casar</p>
+
+      <p class="saudacao">Com muito carinho, convidamos</p>
+      <p class="convidado">Maria e Família</p>
+
+      <h1 class="noivos">Kelvin &amp; Bruna</h1>
+
+      <div class="divisoria">♥</div>
+
+      <p class="mensagem">Com imensa alegria, convidamos você para celebrar conosco o início da nossa nova história.</p>
+
+      <div class="info">
+        <div class="data">05 de setembro de 2026</div>
+        <div class="local">Local a definir</div>
+      </div>
+
+      <div class="contagem" id="contagem" data-data="2026-09-05T16:00:00" aria-label="Contagem regressiva"></div>
+
+      <a class="btn" href="https://wa.me/5599999999999?text=Ol%C3%A1!%20Sou%20Maria%20e%20Fam%C3%ADlia%20e%20confirmo%20minha%20presen%C3%A7a%20no%20casamento%20de%20Kelvin%20%26%20Bruna.%20%F0%9F%92%8D" target="_blank" rel="noopener">Confirmar presença</a>
+
+      <p class="rodape">Esperamos você para celebrar esse dia com a gente 💛</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var el = document.getElementById("contagem");
+      if (!el) return;
+      var alvo = new Date(el.getAttribute("data-data")).getTime();
+      if (isNaN(alvo)) return;
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function render() {
+        var agora = Date.now();
+        var dif = alvo - agora;
+        if (dif <= 0) {
+          el.innerHTML = '<div class="bloco" style="min-width:auto"><span class="num">É hoje! 🎉</span></div>';
+          return;
+        }
+        var dias = Math.floor(dif / 86400000);
+        var horas = Math.floor((dif % 86400000) / 3600000);
+        var min = Math.floor((dif % 3600000) / 60000);
+        var seg = Math.floor((dif % 60000) / 1000);
+        el.innerHTML =
+          bloco(dias, "Dias") + bloco(pad(horas), "Horas") +
+          bloco(pad(min), "Min") + bloco(pad(seg), "Seg");
+      }
+      function bloco(v, r) {
+        return '<div class="bloco"><span class="num">' + v + '</span><span class="rot">' + r + "</span></div>";
+      }
+      render();
+      setInterval(render, 1000);
+    })();
+  </script>
+</body>
+</html>
